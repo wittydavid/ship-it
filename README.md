@@ -92,7 +92,7 @@ The brief says the same pipeline later deploys to many separate customer environ
 
 - One values file per customer (`deploy/envs/<customer>.yaml`), same pattern as staging and production.
 - One namespace per customer on a shared cluster, or one cluster per customer where isolation requires it. The release name stays `ship-it`.
-- `postgres.enabled=false` plus a managed DB per customer (connection details in that customer's values).
+- `postgres.enabled=false` plus a managed DB per customer: set `db.host`/`db.name`/`db.user` in that customer's values (the chart fails fast if `db.host` is missing). See `deploy/envs/customer-example.yaml`.
 - Secrets from an external secret manager (External Secrets Operator or similar) instead of the in-cluster generation used here.
 - GitOps (Argo CD or Flux): the environments repo pins a SHA per customer, and a promotion is a PR that bumps the tag. This fans the same build out to N environments with an audit trail and drift correction.
 
