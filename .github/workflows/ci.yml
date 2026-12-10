@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # QEMU lets the amd64 runner also build arm64 (Apple Silicon laptops, Graviton nodes).
+      - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
 
       # Tests run inside the Dockerfile `test` stage: a failing pytest fails the build.
@@ -50,6 +52,7 @@ jobs:
         with:
           context: .
           target: runtime
+          platforms: linux/amd64,linux/arm64
           push: ${{ github.event_name == 'push' }}
           tags: ${{ env.IMAGE }}:${{ github.sha }}
           build-args: GIT_SHA=${{ github.sha }}
