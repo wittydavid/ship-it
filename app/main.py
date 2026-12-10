@@ -71,3 +71,8 @@ def items():
         return fetch_items()
     except Exception:
         return JSONResponse({"status": "db_unavailable"}, 503)
+
+
+@app.get("/")
+def root():
+    return {"service": "ship-it", "message": "Hello from v2"}

@@ -38,3 +38,9 @@ def test_items(monkeypatch):
     r = client.get("/items")
     assert r.status_code == 200
     assert r.json() == [{"id": 1, "name": "a"}]
+
+
+def test_root_greeting():
+    r = client.get("/")
+    assert r.status_code == 200
+    assert r.json()["message"] == "Hello from v2"
