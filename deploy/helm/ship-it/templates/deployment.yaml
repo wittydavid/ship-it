@@ -1,3 +1,6 @@
+{{- if and (not .Values.postgres.enabled) (not .Values.db.host) }}
+{{- fail "db.host is required when postgres.enabled=false" }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -30,7 +33,7 @@ spec:
               containerPort: 8000
           env:
             - name: DB_HOST
-              value: {{ .Release.Name }}-postgres
+              value: {{ .Values.db.host | default (printf "%s-postgres" .Release.Name) | quote }}
             - name: DB_PORT
               value: "5432"
             - name: DB_NAME

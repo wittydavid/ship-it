@@ -10,6 +10,8 @@ replicaCount: 1
 failHealth: false
 
 db:
+  # Empty = the in-chart Postgres. Customer envs: set host (managed DB) and postgres.enabled=false.
+  host: ""
   name: app
   user: app
   # Pre-existing Secret holding key "password". Never created by this chart.

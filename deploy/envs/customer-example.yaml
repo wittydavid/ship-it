@@ -1,0 +1,11 @@
+# Example per-customer environment: same chart, same image SHA, own DB and config.
+# Deploy: kubectl create ns customer-acme; create Secret ship-it-db (from your secret manager);
+#         helm upgrade --install ship-it deploy/helm/ship-it -n customer-acme \
+#           -f deploy/envs/customer-example.yaml --set image.tag=<sha> --rollback-on-failure --wait
+replicaCount: 2
+db:
+  host: acme-postgres.example.internal # managed DB per customer
+  name: acme
+  user: acme_app
+postgres:
+  enabled: false # no in-cluster DB for real customers
