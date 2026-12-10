@@ -1,0 +1,2 @@
+# Per-environment overrides (same pattern applies per customer).
+replicaCount: 1

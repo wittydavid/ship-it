@@ -1,0 +1,30 @@
+image:
+  repository: ghcr.io/wittydavid/ship-it
+  # Required: set at deploy time (full git commit SHA).
+  tag: ""
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+# Demo switch: makes /health return 500 to simulate a bad release.
+failHealth: false
+
+db:
+  name: app
+  user: app
+  # Pre-existing Secret holding key "password". Never created by this chart.
+  secretName: ship-it-db
+
+# Real customer envs set postgres.enabled=false and point at a managed DB.
+postgres:
+  enabled: true
+  image: postgres:16-alpine
+  storage: 1Gi
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi
